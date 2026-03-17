@@ -1,7 +1,9 @@
 import { Leaf, Droplets, Sun } from 'lucide-react';
+import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import './USPGrid.css';
 
 const USPGrid = () => {
+  const revealRef = useRevealOnScroll();
   const usps = [
     {
       icon: <Leaf size={40} />,
@@ -21,14 +23,14 @@ const USPGrid = () => {
   ];
 
   return (
-    <section className="section section-mist usp-section">
+    <section className="section section-mist usp-section" ref={revealRef}>
       <div className="container">
-        <div className="text-center mb-lg">
+        <div className="text-center mb-lg reveal">
           <span className="overline-text">Warum BT Gemüse</span>
           <h2>Die perfekte Symbiose</h2>
         </div>
         
-        <div className="usp-grid">
+        <div className="usp-grid reveal-stagger">
           {usps.map((usp, index) => (
             <div key={index} className="usp-card">
               <div className="usp-icon-wrapper">

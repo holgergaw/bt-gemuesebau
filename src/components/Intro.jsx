@@ -1,12 +1,15 @@
 import './Intro.css';
 import leoImg from '../assets/brand/family.png';
+import useRevealOnScroll from '../hooks/useRevealOnScroll';
 
 const Intro = () => {
+  const revealRef = useRevealOnScroll();
+
   return (
-    <section id="philosophie" className="section section-light intro-section">
+    <section id="philosophie" className="section section-light intro-section" ref={revealRef}>
       <div className="container intro-container">
         
-        <div className="intro-text">
+        <div className="intro-text reveal-left">
           <span className="overline-text">Die DNA von BT Gemüse</span>
           <h2>Gedacht für morgen.<br/>Gewachsen am Niederrhein.</h2>
           <p className="lead-text mt-sm">
@@ -22,7 +25,7 @@ const Intro = () => {
           </div>
         </div>
 
-        <div className="intro-image-wrapper">
+        <div className="intro-image-wrapper reveal-right">
           <img 
             src={leoImg} 
             alt="Leo Berghs-Trienekens und Familie im Gewächshaus" 

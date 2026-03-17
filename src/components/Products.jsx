@@ -1,9 +1,11 @@
+import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import './Products.css';
 import pakchoiImg from '../assets/brand/pakchoi.png';
 import lettuceImg from '../assets/brand/lettuce.png';
 import cucumberImg from '../assets/brand/cucumber.png';
 
 const Products = () => {
+  const revealRef = useRevealOnScroll();
   const products = [
     {
       title: "Pak Choi",
@@ -26,9 +28,9 @@ const Products = () => {
   ];
 
   return (
-    <section id="anbau" className="section section-light products-section">
+    <section id="anbau" className="section section-light products-section" ref={revealRef}>
       <div className="container">
-        <div className="section-header mb-lg">
+        <div className="section-header mb-lg reveal">
           <span className="overline-text">Portfolio</span>
           <h2>Anbau & Kultur</h2>
           <p className="max-w-600">
@@ -37,7 +39,7 @@ const Products = () => {
           </p>
         </div>
 
-        <div className="products-grid">
+        <div className="products-grid reveal-stagger">
           {products.map((product, index) => (
             <div key={index} className="product-card">
               <div className="product-image-wrapper">

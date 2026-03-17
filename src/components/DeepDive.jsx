@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import './DeepDive.css';
 import rootsImg from '../assets/brand/roots.png';
 
 const DeepDive = () => {
+  const revealRef = useRevealOnScroll();
   useEffect(() => {
     const handleScroll = () => {
       const scrolled = window.scrollY;
@@ -18,7 +20,7 @@ const DeepDive = () => {
   }, []);
 
   return (
-    <section id="hydroponik" className="deepdive-section">
+    <section id="hydroponik" className="deepdive-section" ref={revealRef}>
       <div className="parallax-wrapper">
         <div 
           className="parallax-bg"
@@ -28,7 +30,7 @@ const DeepDive = () => {
       </div>
       
       <div className="container deepdive-content">
-        <div className="deepdive-card">
+        <div className="deepdive-card reveal-right">
           <span className="overline-text">Der Anbau</span>
           <h2>Wurzeln im Wasser.<br/>Fokus auf Geschmack.</h2>
           <p>
